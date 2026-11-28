@@ -16,12 +16,7 @@ const AppHeader = ({ title }: Props) => {
     <PageHeader title={title}>
       <div className="flex items-center gap-2 pr-6">
         <span className="text-sm font-normal">@{user?.username}</span>
-        <IonButton
-          onClick={handleLogout}
-          color="light"
-          fill="outline"
-          size="small"
-        >
+        <IonButton onClick={handleLogout} color="light" fill="solid" size="small">
           Cerrar Sesión
         </IonButton>
       </div>

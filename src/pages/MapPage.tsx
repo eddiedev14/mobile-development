@@ -31,17 +31,13 @@ const MapPage = () => {
           <div className="absolute inset-x-4 bottom-4 z-[1100] flex flex-col gap-3">
             {coords && (
               <div className="p-3 rounded-xl border border-(--ion-color-primary) bg-(--ion-background-color)">
-                <PointSummary
-                  coords={coords}
-                  clima={clima}
-                  elevacion={elevacion}
-                />
+                <PointSummary coords={coords} clima={clima} elevacion={elevacion} />
               </div>
             )}
 
             <div className="flex justify-end gap-2">
               <IonButton routerLink="/reportar" color="light">
-                <IonIcon slot="start" icon={addCircleOutline} />
+                <IonIcon slot="start" className="mr-1" icon={addCircleOutline} />
                 Reportar
               </IonButton>
               <IonButton disabled={isLocating} onClick={locate}>
@@ -49,7 +45,7 @@ const MapPage = () => {
                   <IonSpinner name="crescent" className="size-5" />
                 ) : (
                   <>
-                    <IonIcon slot="start" icon={locateOutline} />
+                    <IonIcon slot="start" className="mr-1" icon={locateOutline} />
                     Ubicarme
                   </>
                 )}
