@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from 'react-toastify';
 import type {
   ReportCategory,
   ReportError,
@@ -80,13 +81,23 @@ export const useReportForm = () => {
    *  - Al guardar bien, el formulario queda vacío y el mapa tiene un marcador más.
    */
   const submit = async () => {
-    console.warn("submit sin implementar", {
-      draft,
-      saveReport,
-      setIsSaving,
-      setError,
-      reset,
-    });
+    if (!isReportComplete(draft)) {
+      toast.error('¡Todos los campos son obligatorios!');
+      return;
+    }
+
+    setIsSaving(true);
+    const savingError = await saveReport(draft);
+    setIsSaving(false);
+
+    if (savingError) {
+      setError({ kind: 'save', message: savingError });
+      return;
+    }
+
+    setError(null);
+    toast.success('¡Reporte guardado!');
+    reset();
   };
 
   return {
