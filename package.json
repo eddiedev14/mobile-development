@@ -25,6 +25,7 @@
     "@ionic/react-router": "^9.0.0",
     "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/vite": "^4.3.3",
+    "axios": "^1.21.1",
     "ionicons": "^8.1.0",
     "leaflet": "^1.9.4",
     "react": "19.0.0",
