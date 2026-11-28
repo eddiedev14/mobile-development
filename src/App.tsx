@@ -20,7 +20,7 @@ import '@ionic/react/css/display.css';
 import '@ionic/react/css/palettes/dark.system.css';
 import './theme/variables.css';
 
-import { AuthPage, HomePage } from './pages';
+import { AuthPage, MapPage, NewReportPage } from './pages';
 import { useAuth } from './hooks/auth/useAuth';
 import AppTabs from './components/shared/AppTabs';
 import Alert from './components/shared/Alert';
@@ -42,11 +42,8 @@ const AppRoutes = () => {
         <Route path="/signup" element={<AuthPage isSignup />} />
 
         {/* Rutas privadas (con sesión): todo lo que no esté en PUBLIC_ROUTES */}
-        <Route path="/" element={<HomePage />} />
-
-        {/* TODO: agregar aquí las rutas del parcial. Quedan protegidas por
-            <AuthGate>. Si una pantalla requiere internet, envolverla con
-            <ConnectionGuard> (components/shared/ConnectionGuard). */}
+        <Route path="/" element={<MapPage />} />
+        <Route path="/reportar" element={<NewReportPage />} />
 
         <Route path="*" element={<Navigate to={user ? '/' : '/login'} replace />} />
       </IonRouterOutlet>

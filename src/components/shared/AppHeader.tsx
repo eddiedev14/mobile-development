@@ -18,7 +18,7 @@ const AppHeader = ({ title }: Props) => {
         <span className="text-sm font-normal">@{user?.username}</span>
         <IonButton
           onClick={handleLogout}
-          color="danger"
+          color="light"
           fill="outline"
           size="small"
         >

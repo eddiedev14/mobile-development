@@ -1,4 +1,5 @@
 import AuthPage from "./AuthPage";
-import HomePage from "./HomePage";
+import MapPage from "./MapPage";
+import NewReportPage from "./NewReportPage";
 
-export { AuthPage, HomePage };
+export { AuthPage, MapPage, NewReportPage };
