@@ -199,14 +199,17 @@ export const useCollection = <T extends DocumentData>(table: string) => {
   );
 
   //* 4. D -> DELETE
-  const remove = async (id: string) => {
-    try {
-      await deleteDoc(doc(db, table, id));
-      return true;
-    } catch {
-      return false;
-    }
-  };
+  const remove = useCallback(
+    async (id: string): Promise<boolean> => {
+      try {
+        await deleteDoc(doc(db, table, id));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [table],
+  );
 
   return {
     results,
