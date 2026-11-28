@@ -23,3 +23,7 @@ export interface CurrentUnits {
   temperature_2m: string;
   relative_humidity_2m: string;
 }
+
+export interface OpenMeteoElevation {
+  elevation: number[];
+}
