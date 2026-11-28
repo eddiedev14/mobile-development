@@ -23,6 +23,8 @@ export const useAccelerometer = () => {
   //? La última muestra válida de la captura terminada (la que se guarda en el reporte)
   const [sample, setSample] = useState<Acelerometro | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
+  //? true si la última captura terminó sin recibir ninguna lectura válida
+  const [noReading, setNoReading] = useState(false);
 
   //? Función que termina la captura en curso (null si no hay ninguna)
   const finishCapture = useRef<(() => void) | null>(null);
@@ -36,6 +38,7 @@ export const useAccelerometer = () => {
     setIsCapturing(true);
     setSample(null);
     setReading(null);
+    setNoReading(false);
 
     let lastValid: Acelerometro | null = null;
     let finished = false;
@@ -57,6 +60,7 @@ export const useAccelerometer = () => {
       finishCapture.current = null;
       setIsCapturing(false);
       setSample(lastValid);
+      setNoReading(lastValid === null);
     };
 
     const endTimer = setTimeout(finish, CAPTURE_MS);
@@ -94,11 +98,12 @@ export const useAccelerometer = () => {
   const reset = useCallback(() => {
     setSample(null);
     setReading(null);
+    setNoReading(false);
   }, []);
 
   //* Effects
   //? Si el componente se desmonta a mitad de la captura, deja de escuchar
   useEffect(() => () => finishCapture.current?.(), []);
 
-  return { reading, sample, isCapturing, capture, reset };
+  return { reading, sample, isCapturing, noReading, capture, reset };
 };

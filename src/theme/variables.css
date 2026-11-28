@@ -1,9 +1,37 @@
 @import "tailwindcss" important;
+@import "leaflet/dist/leaflet.css";
 
 :root {
   --ion-font-family: "Clash Display", sans-serif;
+
+  /* Verde campus como color principal */
+  --ion-color-primary: #1f7a4d;
+  --ion-color-primary-rgb: 31, 122, 77;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1b6c44;
+  --ion-color-primary-tint: #358761;
 }
 
 body {
   font-size: 16px;
+}
+
+/* Barra superior en verde, con texto claro */
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}
+
+/* Botones redondeados y sin mayúsculas forzadas */
+ion-button {
+  --border-radius: 9999px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* El mapa ocupa todo el alto de su contenedor */
+.map-container {
+  width: 100%;
+  height: 100%;
 }

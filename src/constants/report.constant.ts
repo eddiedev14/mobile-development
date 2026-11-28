@@ -19,4 +19,11 @@ const REPORT_ERROR_TEXT: Record<ReportErrorKind, string> = {
   save: "No se pudo guardar el reporte.",
 };
 
-export { REPORT_CATEGORIES, REPORT_ERROR_TEXT };
+//? Color del marcador en el mapa según la categoría
+const CATEGORY_COLORS: Record<ReportCategory, string> = {
+  Obstáculo: "#d97706",
+  Infraestructura: "#2563eb",
+  Otro: "#6b7280",
+};
+
+export { CATEGORY_COLORS, REPORT_CATEGORIES, REPORT_ERROR_TEXT };
