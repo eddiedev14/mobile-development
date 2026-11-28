@@ -14,10 +14,10 @@ const MapPage = () => {
 
   return (
     <IonPage>
-      <AppHeader title="Mapa del campus" />
+      <AppHeader title="Mapa" />
 
       <IonContent fullscreen scrollY={false}>
-        <div className="relative h-full">
+        <div className="relative h-full overflow-hidden">
           <ReportsMap reportes={reportes} point={coords} />
 
           {/* Errores de ubicación / clima / elevación, con Reintentar */}
@@ -28,8 +28,8 @@ const MapPage = () => {
           )}
 
           {/* Datos del punto + acciones */}
-          <div className="absolute inset-x-4 bottom-4 z-[1100] flex items-end justify-between gap-3">
-            {coords ? (
+          <div className="absolute inset-x-4 bottom-4 z-[1100] flex flex-col gap-3">
+            {coords && (
               <div className="p-3 rounded-xl border border-(--ion-color-primary) bg-(--ion-background-color)">
                 <PointSummary
                   coords={coords}
@@ -37,11 +37,9 @@ const MapPage = () => {
                   elevacion={elevacion}
                 />
               </div>
-            ) : (
-              <span />
             )}
 
-            <div className="flex flex-col gap-2">
+            <div className="flex justify-end gap-2">
               <IonButton routerLink="/reportar" color="light">
                 <IonIcon slot="start" icon={addCircleOutline} />
                 Reportar

@@ -23,7 +23,7 @@ export const AuthForm = ({ isSignup }: Props) => {
         alt="Profile Picture"
         className="size-32 object-cover rounded-full"
       />
-      <h1 className="text-2xl font-bold text-center">
+      <h1 className="text-2xl font-bold text-center text-(--ion-color-primary)">
         {isSignup ? "Sign Up" : "Login"}
       </h1>
       <p className="text-sm font-light text-center">

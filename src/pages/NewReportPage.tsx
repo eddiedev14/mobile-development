@@ -121,7 +121,7 @@ const NewReportPage = () => {
           {/* 3. Categoría + descripción */}
           <ReportStep number={3} title="Hallazgo" done={isComplete} locked={!hasSample}>
             <IonSegment
-              value={categoria}
+              value={categoria ?? undefined}
               onIonChange={(e) =>
                 setCategoria(e.detail.value as ReportCategory)
               }
