@@ -43,10 +43,22 @@ export interface Reporte extends NuevoReporte {
 //? `isReportComplete` lo convierte en NuevoReporte cuando ya está todo.
 export type ReporteDraft = Partial<NuevoReporte>;
 
-//? Qué falló, para mostrar el mensaje correcto y saber qué reintentar
-export type ReportErrorKind = "permission" | "weather" | "elevation" | "save";
+//? Qué falló, para mostrar el mensaje correcto y saber qué reintentar:
+//?  permission → el usuario negó el permiso de ubicación
+//?  location   → hay permiso pero no se pudo leer la posición (GPS apagado, tiempo agotado)
+//?  weather    → falló la consulta del clima
+//?  elevation  → falló la consulta de la elevación (no bloquea el reporte)
+//?  save       → falló el guardado en Supabase
+export type ReportErrorKind =
+  | "permission"
+  | "location"
+  | "weather"
+  | "elevation"
+  | "save";
 
 export interface ReportError {
   kind: ReportErrorKind;
-  message: string;
+  //? Detalle opcional (ej. el mensaje de la base de datos); el texto principal
+  //? de cada `kind` lo pone ErrorRetry
+  message?: string;
 }
