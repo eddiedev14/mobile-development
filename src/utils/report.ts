@@ -24,7 +24,7 @@ import type { NuevoReporte, ReporteDraft } from "../interfaces/report.interface"
  *  Un draft sin acelerómetro o con descripción "   " debe dar false; uno con
  *  accel_x = 0 y todo lo demás lleno debe dar true.
  */
-export const isReportComplete = (draft: ReporteDraft): draft is NuevoReporte => {
-  console.warn("isReportComplete sin implementar", draft);
-  return false;
-};
+//? Borra este eslint-disable al implementar la función (solo existe porque el stub no usa `draft`)
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const isReportComplete = (draft: ReporteDraft): draft is NuevoReporte =>
+  false;
